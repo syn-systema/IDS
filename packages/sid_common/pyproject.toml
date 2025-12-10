@@ -1,0 +1,19 @@
+[project]
+name = "sid-common"
+version = "2.0.0"
+description = "Common utilities for S(ID) Intuitive Decision System"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "aiokafka>=0.10.0",
+    "redis>=5.0.0",
+    "structlog>=24.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sid_common"]

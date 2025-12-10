@@ -1,0 +1,74 @@
+{
+  "topics": [
+    {
+      "name": "sid.data.ingested",
+      "partitions": 3,
+      "replication_factor": 1,
+      "config": {
+        "retention.ms": "604800000",
+        "cleanup.policy": "delete"
+      },
+      "description": "Raw data points ingested from various sources"
+    },
+    {
+      "name": "sid.data.processed",
+      "partitions": 3,
+      "replication_factor": 1,
+      "config": {
+        "retention.ms": "604800000",
+        "cleanup.policy": "delete"
+      },
+      "description": "Data points after preprocessing (NER, normalization, dedup)"
+    },
+    {
+      "name": "sid.truth.validated",
+      "partitions": 3,
+      "replication_factor": 1,
+      "config": {
+        "retention.ms": "604800000",
+        "cleanup.policy": "delete"
+      },
+      "description": "Truth validation scores for data points"
+    },
+    {
+      "name": "sid.ai.scored",
+      "partitions": 3,
+      "replication_factor": 1,
+      "config": {
+        "retention.ms": "604800000",
+        "cleanup.policy": "delete"
+      },
+      "description": "AI-generated assessment scores"
+    },
+    {
+      "name": "sid.analyst.scored",
+      "partitions": 3,
+      "replication_factor": 1,
+      "config": {
+        "retention.ms": "604800000",
+        "cleanup.policy": "delete"
+      },
+      "description": "Human analyst assessment scores"
+    },
+    {
+      "name": "sid.biometric.updated",
+      "partitions": 1,
+      "replication_factor": 1,
+      "config": {
+        "retention.ms": "86400000",
+        "cleanup.policy": "delete"
+      },
+      "description": "Real-time biometric state updates (single partition for ordering)"
+    },
+    {
+      "name": "sid.decision.fused",
+      "partitions": 3,
+      "replication_factor": 1,
+      "config": {
+        "retention.ms": "2592000000",
+        "cleanup.policy": "delete"
+      },
+      "description": "Final fused decisions with traces"
+    }
+  ]
+}
